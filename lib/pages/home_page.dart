@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/activity.dart';
+import '../dialogs/add_activity_dialog.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -17,27 +18,90 @@ class _HomePageState extends State<HomePage> {
     Activity(name: "Tidur Siang", point: -5),
   ];
 
+  Future<void> addActivity() async {
+    final Activity? activity = await showDialog<Activity>(
+      context: context,
+      builder: (_) => const AddActivityDialog(),
+    );
+
+    if (activity == null) return;
+
+    setState(() {
+      activities.add(activity);
+    });
+  }
+
+  double get progress {
+    int total = 0;
+    int current = 0;
+
+    for (final activity in activities) {
+      if (activity.point > 0) {
+        total += activity.point;
+
+        if (activity.done) {
+          current += activity.point;
+        }
+      } else {
+        if (activity.done) {
+          current += activity.point;
+        }
+      }
+    }
+
+    if (current < 0) current = 0;
+
+    return total == 0 ? 0 : current / total;
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text("Daily Tracker"),
-      ),
-      body: ListView.builder(
-        itemCount: activities.length,
-        itemBuilder: (context, index) {
-          final activity = activities[index];
-
-          return ListTile(
-            leading: Icon(
-              activity.point >= 0
-                  ? Icons.check_circle
-                  : Icons.cancel,
+      appBar: AppBar(title: const Text("Offline Agenda")),
+      body: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              children: [
+                Text(
+                  "${(progress * 100).toInt()}%",
+                  style: const TextStyle(
+                    fontSize: 30,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                LinearProgressIndicator(value: progress, minHeight: 10),
+              ],
             ),
-            title: Text(activity.name),
-            subtitle: Text("${activity.point} Point"),
-          );
-        },
+          ),
+
+          Expanded(
+            child: ListView.builder(
+              itemCount: activities.length,
+              itemBuilder: (context, index) {
+                final activity = activities[index];
+
+                return CheckboxListTile(
+                  value: activity.done,
+                  title: Text(activity.name),
+                  subtitle: Text("${activity.point} Point"),
+                  onChanged: (value) {
+                    setState(() {
+                      activity.done = value!;
+                    });
+                  },
+                );
+              },
+            ),
+          ),
+        ],
+      ),
+
+      floatingActionButton: FloatingActionButton(
+        onPressed: addActivity,
+        child: const Icon(Icons.add),
       ),
     );
   }
