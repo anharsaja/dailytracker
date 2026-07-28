@@ -2,17 +2,17 @@ import 'package:flutter/material.dart';
 import 'pages/home_page.dart';
 
 void main() {
-  runApp(const OfflineAgendaApp());
+  runApp(const DailyTracker());
 }
 
-class OfflineAgendaApp extends StatelessWidget {
-  const OfflineAgendaApp({super.key});
+class DailyTracker extends StatelessWidget {
+  const DailyTracker({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Offline Agenda',
+      title: 'Daily Tracker',
       theme: ThemeData(
         colorSchemeSeed: Colors.blue,
         useMaterial3: true,

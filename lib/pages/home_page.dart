@@ -58,6 +58,7 @@ class _HomePageState extends State<HomePage> {
 
     setState(() {
       activities.add(activity);
+      showMessage("Activity added");
     });
   }
 
@@ -72,6 +73,7 @@ class _HomePageState extends State<HomePage> {
 
     setState(() {
       activities[index] = result;
+      showMessage("Activity updated");
     });
   }
 
@@ -100,6 +102,7 @@ class _HomePageState extends State<HomePage> {
     if (result == true) {
       setState(() {
         activities.removeAt(index);
+        showMessage("Activity deleted");
       });
     }
   }
@@ -149,10 +152,16 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
+  void showMessage(String message) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message), duration: const Duration(seconds: 2)),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Offline Agenda")),
+      appBar: AppBar(title: const Text("Daily Tracker")),
       body: Column(
         children: [
           Padding(
