@@ -18,6 +18,7 @@ class _HomePageState extends State<HomePage> {
     Activity(name: "Tidur Siang", point: -5),
   ];
 
+  // add activity
   Future<void> addActivity() async {
     final Activity? activity = await showDialog<Activity>(
       context: context,
@@ -29,6 +30,35 @@ class _HomePageState extends State<HomePage> {
     setState(() {
       activities.add(activity);
     });
+  }
+
+  // delete activity
+  Future<void> deleteActivity(int index) async {
+    final result = await showDialog<bool>(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: const Text("Delete Activity"),
+          content: const Text("Are you sure you want to delete this activity?"),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text("Cancel"),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text("Delete"),
+            ),
+          ],
+        );
+      },
+    );
+
+    if (result == true) {
+      setState(() {
+        activities.removeAt(index);
+      });
+    }
   }
 
   double get progress {
@@ -82,16 +112,18 @@ class _HomePageState extends State<HomePage> {
               itemCount: activities.length,
               itemBuilder: (context, index) {
                 final activity = activities[index];
-
-                return CheckboxListTile(
-                  value: activity.done,
-                  title: Text(activity.name),
-                  subtitle: Text("${activity.point} Point"),
-                  onChanged: (value) {
-                    setState(() {
-                      activity.done = value!;
-                    });
-                  },
+                return GestureDetector(
+                  onLongPress: () => deleteActivity(index),
+                  child: CheckboxListTile(
+                    value: activity.done,
+                    title: Text(activity.name),
+                    subtitle: Text("${activity.point} Point"),
+                    onChanged: (value) {
+                      setState(() {
+                        activity.done = value!;
+                      });
+                    },
+                  ),
                 );
               },
             ),
