@@ -129,7 +129,9 @@ class _HomePageState extends State<HomePage> {
                 return ListTile(
                   onTap: () => editActivity(index),
                   onLongPress: () => deleteActivity(index),
-                  leading: Checkbox(
+                  title: Text(activity.name),
+                  subtitle: Text("${activity.point} Point"),
+                  trailing: Checkbox(
                     value: activity.done,
                     onChanged: (value) {
                       setState(() {
@@ -137,8 +139,6 @@ class _HomePageState extends State<HomePage> {
                       });
                     },
                   ),
-                  title: Text(activity.name),
-                  subtitle: Text("${activity.point} Point"),
                 );
               },
             ),
