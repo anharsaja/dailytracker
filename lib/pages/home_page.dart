@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import '../models/activity.dart';
 import '../dialogs/add_activity_dialog.dart';
+import '../widgets/activity_tile.dart';
+import '../widgets/section_title.dart';
+import '../widgets/empty_state.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -11,11 +14,11 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   final List<Activity> activities = [
-    // Activity(name: "Sholat Subuh", point: 10),
-    // Activity(name: "Olahraga", point: 15),
-    // Activity(name: "Bekerja", point: 20),
-    // Activity(name: "Nongkrong", point: -10),
-    // Activity(name: "Tidur Siang", point: -5),
+    Activity(name: "Sholat Subuh", point: 10),
+    Activity(name: "Olahraga", point: 15),
+    Activity(name: "Bekerja", point: 20),
+    Activity(name: "Nongkrong", point: -10),
+    Activity(name: "Tidur Siang", point: -5),
   ];
 
   List<Activity> get positiveActivities =>
@@ -29,19 +32,15 @@ class _HomePageState extends State<HomePage> {
       children: list.map((activity) {
         final index = activities.indexOf(activity);
 
-        return ListTile(
+        return ActivityTile(
+          activity: activity,
           onTap: () => editActivity(index),
           onLongPress: () => deleteActivity(index),
-          trailing: Checkbox(
-            value: activity.done,
-            onChanged: (value) {
-              setState(() {
-                activity.done = value!;
-              });
-            },
-          ),
-          title: Text(activity.name),
-          subtitle: Text("${activity.point} Point"),
+          onChanged: (value) {
+            setState(() {
+              activity.done = value!;
+            });
+          },
         );
       }).toList(),
     );
@@ -131,26 +130,6 @@ class _HomePageState extends State<HomePage> {
     return total == 0 ? 0 : current / total;
   }
 
-  Widget buildEmptyState() {
-    return const Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(Icons.assignment_outlined, size: 80, color: Colors.grey),
-          SizedBox(height: 16),
-          Text(
-            "No activities yet",
-            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-          ),
-          SizedBox(height: 8),
-          Text(
-            "Tap + to add your first activity.",
-            style: TextStyle(color: Colors.grey),
-          ),
-        ],
-      ),
-    );
-  }
 
   void showMessage(String message) {
     ScaffoldMessenger.of(context).showSnackBar(
@@ -183,32 +162,14 @@ class _HomePageState extends State<HomePage> {
 
           Expanded(
             child: activities.isEmpty
-                ? buildEmptyState()
+                ? const EmptyState()
                 : ListView(
                     children: [
-                      const Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 16),
-                        child: Text(
-                          "🟢 Positive Activities",
-                          style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
+                      const SectionTitle(title: "🟢 Positive Activities"),
                       buildActivityList(positiveActivities),
 
                       const SizedBox(height: 20),
-                      const Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 16),
-                        child: Text(
-                          "🔴 Negative Activities",
-                          style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
+                      const SectionTitle(title: "🔴 Negative Activities"),
                       buildActivityList(negativeActivities),
                     ],
                   ),
