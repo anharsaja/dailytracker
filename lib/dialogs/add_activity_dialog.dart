@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import '../models/activity.dart';
 
 class AddActivityDialog extends StatefulWidget {
-  const AddActivityDialog({super.key});
+  final Activity? activity;
+
+  const AddActivityDialog({super.key, this.activity});
 
   @override
   State<AddActivityDialog> createState() => _AddActivityDialogState();
@@ -11,8 +13,18 @@ class AddActivityDialog extends StatefulWidget {
 class _AddActivityDialogState extends State<AddActivityDialog> {
   final nameController = TextEditingController();
   final pointController = TextEditingController();
-
   bool isPositive = true;
+
+  @override
+  void initState() {
+    super.initState();
+
+    if (widget.activity != null) {
+      nameController.text = widget.activity!.name;
+      pointController.text = widget.activity!.point.abs().toString();
+      isPositive = widget.activity!.point >= 0;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -24,9 +36,7 @@ class _AddActivityDialogState extends State<AddActivityDialog> {
           children: [
             TextField(
               controller: nameController,
-              decoration: const InputDecoration(
-                labelText: "Activity Name",
-              ),
+              decoration: const InputDecoration(labelText: "Activity Name"),
             ),
 
             const SizedBox(height: 12),
@@ -34,9 +44,7 @@ class _AddActivityDialogState extends State<AddActivityDialog> {
             TextField(
               controller: pointController,
               keyboardType: TextInputType.number,
-              decoration: const InputDecoration(
-                labelText: "Point",
-              ),
+              decoration: const InputDecoration(labelText: "Point"),
             ),
 
             const SizedBox(height: 12),

@@ -32,6 +32,20 @@ class _HomePageState extends State<HomePage> {
     });
   }
 
+  // edit activity
+  Future<void> editActivity(int index) async {
+    final Activity? result = await showDialog<Activity>(
+      context: context,
+      builder: (_) => AddActivityDialog(activity: activities[index]),
+    );
+
+    if (result == null) return;
+
+    setState(() {
+      activities[index] = result;
+    });
+  }
+
   // delete activity
   Future<void> deleteActivity(int index) async {
     final result = await showDialog<bool>(
@@ -112,18 +126,19 @@ class _HomePageState extends State<HomePage> {
               itemCount: activities.length,
               itemBuilder: (context, index) {
                 final activity = activities[index];
-                return GestureDetector(
+                return ListTile(
+                  onTap: () => editActivity(index),
                   onLongPress: () => deleteActivity(index),
-                  child: CheckboxListTile(
+                  leading: Checkbox(
                     value: activity.done,
-                    title: Text(activity.name),
-                    subtitle: Text("${activity.point} Point"),
                     onChanged: (value) {
                       setState(() {
                         activity.done = value!;
                       });
                     },
                   ),
+                  title: Text(activity.name),
+                  subtitle: Text("${activity.point} Point"),
                 );
               },
             ),
