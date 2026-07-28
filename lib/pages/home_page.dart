@@ -161,11 +161,9 @@ class _HomePageState extends State<HomePage> {
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
                 ),
-
                 buildActivityList(positiveActivities),
 
                 const SizedBox(height: 20),
-
                 const Padding(
                   padding: EdgeInsets.symmetric(horizontal: 16),
                   child: Text(
@@ -173,30 +171,9 @@ class _HomePageState extends State<HomePage> {
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
                 ),
-
                 buildActivityList(negativeActivities),
               ],
             ),
-            // ListView.builder(
-            //   itemCount: activities.length,
-            //   itemBuilder: (context, index) {
-            //     final activity = activities[index];
-            //     return ListTile(
-            //       onTap: () => editActivity(index),
-            //       onLongPress: () => deleteActivity(index),
-            //       title: Text(activity.name),
-            //       subtitle: Text("${activity.point} Point"),
-            //       trailing: Checkbox(
-            //         value: activity.done,
-            //         onChanged: (value) {
-            //           setState(() {
-            //             activity.done = value!;
-            //           });
-            //         },
-            //       ),
-            //     );
-            //   },
-            // ),
           ),
         ],
       ),
