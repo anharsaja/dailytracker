@@ -56,13 +56,12 @@ class _AddActivityDialogState extends State<AddActivityDialog> {
                 decoration: const InputDecoration(labelText: "Point"),
                 validator: (value) {
                   final point = int.tryParse(value ?? "");
-                  
 
                   if (point == null) {
                     return "Point must be a number";
                   }
 
-                  if ( point <= 0) {
+                  if (isPositive && point <= 0) {
                     return "Point must be greater than 0";
                   }
 
