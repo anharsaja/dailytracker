@@ -61,7 +61,7 @@ class _AddActivityDialogState extends State<AddActivityDialog> {
                     return "Point must be a number";
                   }
 
-                  if (isPositive && point <= 0) {
+                  if (point <= 0) {
                     return "Point must be greater than 0";
                   }
 
