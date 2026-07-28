@@ -11,11 +11,11 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   final List<Activity> activities = [
-    Activity(name: "Sholat Subuh", point: 10),
-    Activity(name: "Olahraga", point: 15),
-    Activity(name: "Bekerja", point: 20),
-    Activity(name: "Nongkrong", point: -10),
-    Activity(name: "Tidur Siang", point: -5),
+    // Activity(name: "Sholat Subuh", point: 10),
+    // Activity(name: "Olahraga", point: 15),
+    // Activity(name: "Bekerja", point: 20),
+    // Activity(name: "Nongkrong", point: -10),
+    // Activity(name: "Tidur Siang", point: -5),
   ];
 
   List<Activity> get positiveActivities =>
@@ -128,6 +128,27 @@ class _HomePageState extends State<HomePage> {
     return total == 0 ? 0 : current / total;
   }
 
+  Widget buildEmptyState() {
+    return const Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(Icons.assignment_outlined, size: 80, color: Colors.grey),
+          SizedBox(height: 16),
+          Text(
+            "No activities yet",
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+          ),
+          SizedBox(height: 8),
+          Text(
+            "Tap + to add your first activity.",
+            style: TextStyle(color: Colors.grey),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -152,28 +173,36 @@ class _HomePageState extends State<HomePage> {
           ),
 
           Expanded(
-            child: ListView(
-              children: [
-                const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16),
-                  child: Text(
-                    "🟢 Positive Activities",
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                  ),
-                ),
-                buildActivityList(positiveActivities),
+            child: activities.isEmpty
+                ? buildEmptyState()
+                : ListView(
+                    children: [
+                      const Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 16),
+                        child: Text(
+                          "🟢 Positive Activities",
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                      buildActivityList(positiveActivities),
 
-                const SizedBox(height: 20),
-                const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16),
-                  child: Text(
-                    "🔴 Negative Activities",
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                      const SizedBox(height: 20),
+                      const Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 16),
+                        child: Text(
+                          "🔴 Negative Activities",
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                      buildActivityList(negativeActivities),
+                    ],
                   ),
-                ),
-                buildActivityList(negativeActivities),
-              ],
-            ),
           ),
         ],
       ),
