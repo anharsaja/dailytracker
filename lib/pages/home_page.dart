@@ -4,6 +4,7 @@ import '../dialogs/add_activity_dialog.dart';
 import '../widgets/activity_tile.dart';
 import '../widgets/section_title.dart';
 import '../widgets/empty_state.dart';
+import '../widgets/progress_card.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -106,6 +107,12 @@ class _HomePageState extends State<HomePage> {
     }
   }
 
+  void showMessage(String message) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message), duration: const Duration(seconds: 2)),
+    );
+  }
+
   double get progress {
     int total = 0;
     int current = 0;
@@ -124,17 +131,8 @@ class _HomePageState extends State<HomePage> {
       }
     }
 
-    // biar persentase bisa dibawah 0%
-    // if (current < 0) current = 0;
-
+    if (current < 0) current = 0;
     return total == 0 ? 0 : current / total;
-  }
-
-
-  void showMessage(String message) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message), duration: const Duration(seconds: 2)),
-    );
   }
 
   @override
@@ -143,22 +141,7 @@ class _HomePageState extends State<HomePage> {
       appBar: AppBar(title: const Text("Daily Tracker")),
       body: Column(
         children: [
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              children: [
-                Text(
-                  "${(progress * 100).toInt()}%",
-                  style: const TextStyle(
-                    fontSize: 30,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                const SizedBox(height: 10),
-                LinearProgressIndicator(value: progress, minHeight: 10),
-              ],
-            ),
-          ),
+          ProgressCard(progress: progress),
 
           Expanded(
             child: activities.isEmpty
