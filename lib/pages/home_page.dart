@@ -18,6 +18,35 @@ class _HomePageState extends State<HomePage> {
     Activity(name: "Tidur Siang", point: -5),
   ];
 
+  List<Activity> get positiveActivities =>
+      activities.where((e) => e.point > 0).toList();
+
+  List<Activity> get negativeActivities =>
+      activities.where((e) => e.point < 0).toList();
+
+  Widget buildActivityList(List<Activity> list) {
+    return Column(
+      children: list.map((activity) {
+        final index = activities.indexOf(activity);
+
+        return ListTile(
+          onTap: () => editActivity(index),
+          onLongPress: () => deleteActivity(index),
+          trailing: Checkbox(
+            value: activity.done,
+            onChanged: (value) {
+              setState(() {
+                activity.done = value!;
+              });
+            },
+          ),
+          title: Text(activity.name),
+          subtitle: Text("${activity.point} Point"),
+        );
+      }).toList(),
+    );
+  }
+
   // add activity
   Future<void> addActivity() async {
     final Activity? activity = await showDialog<Activity>(
@@ -93,7 +122,8 @@ class _HomePageState extends State<HomePage> {
       }
     }
 
-    if (current < 0) current = 0;
+    // biar persentase bisa dibawah 0%
+    // if (current < 0) current = 0;
 
     return total == 0 ? 0 : current / total;
   }
@@ -122,26 +152,51 @@ class _HomePageState extends State<HomePage> {
           ),
 
           Expanded(
-            child: ListView.builder(
-              itemCount: activities.length,
-              itemBuilder: (context, index) {
-                final activity = activities[index];
-                return ListTile(
-                  onTap: () => editActivity(index),
-                  onLongPress: () => deleteActivity(index),
-                  title: Text(activity.name),
-                  subtitle: Text("${activity.point} Point"),
-                  trailing: Checkbox(
-                    value: activity.done,
-                    onChanged: (value) {
-                      setState(() {
-                        activity.done = value!;
-                      });
-                    },
+            child: ListView(
+              children: [
+                const Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16),
+                  child: Text(
+                    "🟢 Positive Activities",
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
-                );
-              },
+                ),
+
+                buildActivityList(positiveActivities),
+
+                const SizedBox(height: 20),
+
+                const Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16),
+                  child: Text(
+                    "🔴 Negative Activities",
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  ),
+                ),
+
+                buildActivityList(negativeActivities),
+              ],
             ),
+            // ListView.builder(
+            //   itemCount: activities.length,
+            //   itemBuilder: (context, index) {
+            //     final activity = activities[index];
+            //     return ListTile(
+            //       onTap: () => editActivity(index),
+            //       onLongPress: () => deleteActivity(index),
+            //       title: Text(activity.name),
+            //       subtitle: Text("${activity.point} Point"),
+            //       trailing: Checkbox(
+            //         value: activity.done,
+            //         onChanged: (value) {
+            //           setState(() {
+            //             activity.done = value!;
+            //           });
+            //         },
+            //       ),
+            //     );
+            //   },
+            // ),
           ),
         ],
       ),
